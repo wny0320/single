@@ -14,22 +14,22 @@ struct FItemState
 {
 	GENERATED_BODY()
 
-	UPROPERTY(BlueprintReadWrite, Category = "ItemState", EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, Category = "ItemState", EditAnywhere)
 	FString Name = "";
 
-	UPROPERTY(BlueprintReadWrite, Category = "ItemState", EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, Category = "ItemState", EditAnywhere)
 	bool bIsPickable = false;
 
-	UPROPERTY(BlueprintReadWrite, Category = "ItemState", EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, Category = "ItemState", EditAnywhere)
 	float OriginMinPrice = 0.0f;
 
-	UPROPERTY(BlueprintReadWrite, Category = "ItemState", EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, Category = "ItemState", EditAnywhere)
 	float OriginMaxPrice = 0.0f;
 
-	UPROPERTY(BlueprintReadWrite, Category = "ItemState", EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, Category = "ItemState", EditAnywhere)
 	float Mass = 0.0f;
 
-	UPROPERTY(BlueprintReadWrite, Category = "ItemState", EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, Category = "ItemState", EditAnywhere)
 	UClass* ItemClass = nullptr;
 };
 
@@ -38,12 +38,12 @@ struct FCurItemState
 {
 	GENERATED_BODY()
 
-	UPROPERTY(BlueprintReadWrite, Category = "CurItemState", EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, Category = "CurItemState", EditAnywhere)
 	FItemState ItemState;
 
-	UPROPERTY(BlueprintReadWrite, Category = "CurItemState", EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, Category = "CurItemState", EditAnywhere)
 	float CurPrice = 0;
 
-	UPROPERTY(BlueprintReadWrite, Category = "CurItemState", EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, Category = "CurItemState", EditAnywhere)
 	bool bIsPicked = false;
 };

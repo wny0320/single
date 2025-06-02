@@ -4,11 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+
 #include "ItemStateStruct.h"
-#include "ItemBase.h"
 
 #include "ItemStateComponent.generated.h"
 
+class AItemBase;
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class REPO_API UItemStateComponent : public UActorComponent
@@ -19,23 +20,24 @@ public:
 	// Sets default values for this component's properties
 	UItemStateComponent();
 
-	UPROPERTY(BlueprintReadWrite, Category = "CurItemState", EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, Category = "CurItemState", EditAnywhere)
 	FCurItemState CurItemState;
 
-	UPROPERTY(BlueprintReadWrite, Category = "CurItemState", EditAnywhere)
+	UPROPERTY(BlueprintReadOnly, Category = "CurItemState", EditAnywhere)
 	AItemBase* ItemInstance = nullptr;
 
 	UPROPERTY(BlueprintReadWrite, Category = "CurItemState", EditAnywhere)
-	float DestroyWeight = 0.0f;
+	float DestroyWeight = 0.000001f;
 
 	UPROPERTY(BlueprintReadWrite, Category = "CurItemState", EditAnywhere)
-	float StandardImpulse = 0.0f;
+	float StandardMass = 100.0f;
 
 	UPROPERTY(BlueprintReadWrite, Category = "CurItemState", EditAnywhere)
-	float StandardMass = 0.0f;
+	float StandardVelocity = 100.0f;
 
 	UPROPERTY(BlueprintReadWrite, Category = "CurItemState", EditAnywhere)
-	float StandardVelocity = 0.0f;
+	float StandardImpulse = StandardVelocity * StandardMass;
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -44,5 +46,6 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-		
+	UFUNCTION(BlueprintCallable, Category = "DamageFunc")
+	virtual void ReceiveDamage(float Impulse);
 };

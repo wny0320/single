@@ -20,7 +20,6 @@ void UItemStateComponent::BeginPlay()
 	Super::BeginPlay();
 
 	// ...
-	
 }
 
 
@@ -30,5 +29,15 @@ void UItemStateComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
 	// ...
+}
+
+void UItemStateComponent::ReceiveDamage(float Impulse)
+{
+	if (Impulse > StandardImpulse)
+	{
+		CurItemState.CurPrice -= DestroyWeight * Impulse * CurItemState.CurPrice;
+		UE_LOG(LogTemp, Display, TEXT("%s Current Price : %f"), *(GetOwner()->GetName()), CurItemState.CurPrice);
+	}
+	
 }
 

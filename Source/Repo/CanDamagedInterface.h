@@ -20,6 +20,6 @@ class REPO_API ICanDamagedInterface
 	GENERATED_BODY()
 
 public:
-	virtual bool GetDamage(float Amount, AActor* DamageCauser = nullptr) = 0;
-	virtual bool IsDead() const = 0;
+	virtual void ReceiveDamage(FVector3d DamagedVelocity, float Impulse, AActor* DamageCauser = nullptr) = 0;
+	virtual bool TryGetIsDead() const = 0;
 };
