@@ -22,6 +22,9 @@ public:
 	ADungeonEditorPawn();
 
 	UPROPERTY(BlueprintReadOnly, Category = "Components", VisibleAnywhere)
+	TObjectPtr<USceneComponent> Root;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Components", VisibleAnywhere)
 	TObjectPtr<UCameraComponent> Camera;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Components", VisibleAnywhere)
@@ -46,19 +49,29 @@ public:
 	TObjectPtr<UInputAction> IA_Look;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Input", EditAnywhere)
+	TObjectPtr<UInputAction> IA_Down_MR;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Input", EditAnywhere)
 	TObjectPtr<UInputAction> IA_Zoom;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Input", EditAnywhere)
-	TObjectPtr<UInputAction> IA_Rotate;
+	TObjectPtr<UInputAction> IA_Rotate_Pawn;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Input", EditAnywhere)
 	TObjectPtr<UInputMappingContext> IMC_Editor_Pawn;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Input", EditAnywhere)
+	bool bIsDownRM;
 
 	void OnMove(const FInputActionValue& Value);
 
 	void OnLook(const FInputActionValue& Value);
 
+	void StartLook();
+	void EndLook();
+
 	void OnZoom(const FInputActionValue& Value);
 
 	void OnRotate(const FInputActionValue& Value);
+
 };
