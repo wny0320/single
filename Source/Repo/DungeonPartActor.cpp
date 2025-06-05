@@ -2,6 +2,7 @@
 
 
 #include "DungeonPartActor.h"
+#include "REPO_GameInstance.h"
 
 // Sets default values
 ADungeonPartActor::ADungeonPartActor()
@@ -15,6 +16,15 @@ ADungeonPartActor::ADungeonPartActor()
 void ADungeonPartActor::BeginPlay()
 {
 	Super::BeginPlay();
+
+	if (GetWorld())
+	{
+		UREPO_GameInstance* GameInstance = Cast<UREPO_GameInstance>(GetWorld()->GetGameInstance());
+		if (GameInstance)
+		{
+			PartID = GameInstance->FindPartIDByClass(GetClass());
+		}
+	}
 	
 }
 

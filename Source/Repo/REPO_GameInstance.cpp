@@ -62,17 +62,41 @@ void UREPO_GameInstance::SettingNewLevel()
 
 TSubclassOf<AActor> UREPO_GameInstance::FindClassByPartID(FName PartID)
 {
-	if (!DT_Part)
+	if (!DT_DungeonPart)
 	{
 		return nullptr;
 	}
 
-	const FPartInfoRow* Row = DT_Part->FindRow<FPartInfoRow>(PartID, TEXT("PartID"));
+	const FDungeonPartInfo* Row = DT_DungeonPart->FindRow<FDungeonPartInfo>(PartID, TEXT("PartID"));
 	if (Row)
 	{
-		return Row->PartClass;
+		return Row->PartActualClass;
 	}
 	return nullptr;
+}
+
+FName UREPO_GameInstance::FindPartIDByClass(TSubclassOf<AActor> TargetClass)
+{
+	if (!DT_DungeonPart)
+	{
+		return NAME_None;
+	}
+
+	const TMap<FName, uint8*>& RowMap = DT_DungeonPart->GetRowMap();
+
+	for (const TPair<FName, uint8*>& Pair : RowMap)
+	{
+		const FDungeonPartInfo* Row = reinterpret_cast<FDungeonPartInfo*>(Pair.Value);
+		if (Row)
+		{
+			if (Row->PartActualClass == TargetClass || Row->PartPreviewClass == TargetClass)
+			{
+				return Pair.Key;
+			}
+		}
+	}
+
+	return NAME_None;
 }
 
 FSaveSlotInfo UREPO_GameInstance::GetSaveSlotInfo(int32 SlotIndex)
@@ -94,6 +118,11 @@ FSaveSlotInfo UREPO_GameInstance::GetSaveSlotInfo(int32 SlotIndex)
 	}
 
 	return Info;
+}
+
+UDataTable* UREPO_GameInstance::GetPartDataTable()
+{
+	return DT_DungeonPart;
 }
 
 FString UREPO_GameInstance::GetSlotName(int32 SlotIndex) const

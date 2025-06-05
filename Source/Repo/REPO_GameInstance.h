@@ -5,6 +5,8 @@
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
 #include "DungeonSaveGame.h"
+#include "DungeonPartPreviewActor.h"
+#include "DungeonPartActor.h"
 #include "REPO_GameInstance.generated.h"
 
 /**
@@ -12,15 +14,24 @@
  */
 
 USTRUCT(BlueprintType)
-struct FPartInfoRow : public FTableRowBase
+struct FDungeonPartInfo : public FTableRowBase
 {
-	GENERATED_BODY();
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString PartName;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FName PartID;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TSubclassOf<AActor> PartClass;
+	TSubclassOf<ADungeonPartPreviewActor> PartPreviewClass;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSubclassOf<ADungeonPartActor> PartActualClass;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UTexture2D* IconImage;
 };
 
 USTRUCT(BlueprintType)
@@ -86,11 +97,17 @@ public:
 	UFUNCTION(BlueprintCallable)
 	TSubclassOf<AActor> FindClassByPartID(FName PartID);
 
+	UFUNCTION(BlueprintCallable)
+	FName FindPartIDByClass(TSubclassOf<AActor> TargetClass);
+
 	UPROPERTY(BlueprintReadWrite, Category = "Data", EditAnywhere)
-	UDataTable* DT_Part;
+	UDataTable* DT_DungeonPart;
 
 	UFUNCTION(BlueprintCallable)
 	FSaveSlotInfo GetSaveSlotInfo(int32 SlotIndex);
+
+	UFUNCTION(BlueprintCallable)
+	UDataTable* GetPartDataTable();
 
 private:
 	FString GetSlotName(int32 SlotIndex) const;
