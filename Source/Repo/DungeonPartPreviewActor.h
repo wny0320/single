@@ -20,5 +20,4 @@ public:
 
 	virtual void NotifyActorOnClicked(FKey ButtonPressed) override;
 
-	
 };

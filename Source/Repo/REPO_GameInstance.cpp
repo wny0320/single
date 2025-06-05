@@ -214,7 +214,7 @@ void UREPO_GameInstance::RequestLoad(int32 SlotIndex)
 {
 	SetPendingSlotIndex(SlotIndex);
 
-	UGameplayStatics::OpenLevel(this, FName("DungeonMap1"));
+	UGameplayStatics::OpenLevel(this, FName("DungeonMap"));
 }
 
 void UREPO_GameInstance::SetPendingSlotIndex(int32 Index)
