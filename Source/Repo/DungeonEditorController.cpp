@@ -57,7 +57,7 @@ void ADungeonEditorController::Tick(float DeltaTime)
 		FHitResult HitResult;
 		if (GetHitResultUnderCursorByChannel(UEngineTypes::ConvertToTraceType(ECC_Visibility), true, HitResult))
 		{
-			FVector SnappedLocation = UFunctionLibrary_SnapGrid::SnapToGrid(HitResult.Location, 100.0f);
+			FVector SnappedLocation = UFunctionLibrary_SnapGrid::SnapToGrid(HitResult.Location, 1000.0f);
 
 			SnappedLocation.Z = 0.0f;
 
